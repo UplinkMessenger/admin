@@ -74,6 +74,23 @@ set_target_properties(${BINARY_NAME}
 # them to the application.
 include(flutter/generated_plugins.cmake)
 
+# Clang 22+ raises -Wunused-but-set-global on flutter_webrtc's g_host_messenger
+# (read only on _WIN32 in common/cpp/src/flutter_common.cc). Downgrade only
+# that warning on the external plugin target, keeping it visible and preserving
+# -Werror for the project and all other warning categories.
+if(TARGET flutter_webrtc_plugin)
+  include(CheckCXXCompilerFlag)
+  check_cxx_compiler_flag(
+    "-Wno-error=unused-but-set-global"
+    COMPILER_SUPPORTS_WNO_ERROR_UNUSED_BUT_SET_GLOBAL
+  )
+  if(COMPILER_SUPPORTS_WNO_ERROR_UNUSED_BUT_SET_GLOBAL)
+    target_compile_options(flutter_webrtc_plugin PRIVATE
+      $<$<COMPILE_LANGUAGE:CXX>:-Wno-error=unused-but-set-global>
+    )
+  endif()
+endif()
+
 # libghost_mpv.so (mpv_shim/ghost_mpv.cc): libmpv for media_kit_video's plugin, whichever one the computer has.
 # Uplink's own (linux/mpv_shim), as the admin draws its chats with Uplink's video player.
 add_library(ghost_mpv SHARED "${CMAKE_CURRENT_SOURCE_DIR}/../../../linux/mpv_shim/ghost_mpv.cc")

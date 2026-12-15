@@ -28,9 +28,11 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  yaml: ^3.1.2
 
-# Uplink's own assets, shaders and fonts, as the app's pubspec has them (test/pubspec_test.dart holds the two the
-# same): its screens draw with them. Reached through assets/ and shaders/, links to the app's own folders.
+# Uplink's own assets, shaders and fonts, as the app's pubspec has them (test/pubspec_test.dart validates shaders,
+# assets, fonts and hooks structurally as YAML with explicit exclusions): its screens draw with them. Reached through
+# assets/ and shaders/, links to the app's own folders.
 flutter:
   uses-material-design: false
   # GPU shaders (FragmentProgram): the Ion Thruster name effect (lib/ui/ion_name.dart).
@@ -92,8 +94,6 @@ flutter:
     - assets/stickers/party/
     - assets/stickers/sweet/
     - assets/stickers/mischief/
-    # The walkthrough's voice, ElevenLabs' at build time (tool/onboarding_voice.py, lib/onboarding/narration.dart).
-    - assets/onboarding/
     # The app's own mark, cut from its icon (tool/app_icon.py).
     - assets/art/
     # The app's words in each language but English, which is in the code (lib/l10n/words.dart, tool/l10n.dart).
