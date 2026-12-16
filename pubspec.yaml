@@ -34,7 +34,7 @@ dev_dependencies:
 # assets, fonts and hooks structurally as YAML with explicit exclusions): its screens draw with them. Reached through
 # assets/ and shaders/, links to the app's own folders.
 flutter:
-  uses-material-design: false
+  uses-material-design: true
   # GPU shaders (FragmentProgram): the Ion Thruster name effect (lib/ui/ion_name.dart).
   shaders:
     - shaders/ion_name.frag
