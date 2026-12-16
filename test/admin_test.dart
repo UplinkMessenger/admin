@@ -432,7 +432,7 @@ void main() {
       await pump(tester, BlueprintGround(child: AddSdkPane(onAdded: (_) {})));
       Finder field(String key) => find.descendant(of: find.byKey(ValueKey(key)), matching: find.byType(EditableText));
       await tester.enterText(field('admin-add-link'), link);
-      await tester.enterText(field('admin-add-key'), NetCrypto.hex(NetKeys.generate().scalar));
+      await tester.enterText(field('admin-add-key'), NetCrypto.hex(NetKeys.fromScalar(List.filled(32, 10)).scalar));
       await tap(tester, find.byKey(const ValueKey('admin-add-go')));
       await until(tester, () => find.textContaining('isn\'t this space\'s owner\'s').evaluate().isNotEmpty);
       for (final dark in [true]) {
