@@ -324,8 +324,7 @@ void main() {
     });
 
     // Matt, 2026-12-11: "make sure nothing uses the default styling, it should all use the admin styling so it's clear".
-    // Every screen of Uplink's the admin shows, drawn here in its look: a circle's settings section by section, its
-    // chats, signing in, and a choice asked.
+    // Uplink's own circle settings and chats, drawn in the admin's look.
     testWidgets('Uplink\'s own screens shown here are drawn in the admin\'s look', tags: const ['golden'], (tester) async {
       final cast = _Cast();
       final c = await join(tester, cast);
@@ -338,7 +337,18 @@ void main() {
       }
       await tap(tester, find.descendant(of: find.byKey(const ValueKey('admin-pane-tabs')), matching: find.text('Chats')));
       await expectLater(find.byType(AdminHome), matchesGoldenFile('shots/admin-tour-circle-chats.png'));
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('shared sign-in page matches the admin frame', tags: const ['golden'], (tester) async {
+      sheet = installAdminLook((await tester.runAsync(() => loadTokenSheet(more: const ['assets/css/ink.css', 'assets/css/app.css'])))!);
+      installSettingsStyles(sheet);
       await pump(tester, const AdminFramedPage(child: SignInScreen()), dark: true);
+      // Let the Orbit layers decode without advancing the animation clock.
+      final context = tester.element(find.byType(SignInScreen));
+      final images = tester.widgetList<Image>(find.byType(Image)).map((image) => image.image).toSet();
+      await tester.runAsync(() => Future.wait(images.map((image) => precacheImage(image, context))));
+      await tester.pump();
       await expectLater(find.byType(AdminFramedPage), matchesGoldenFile('shots/admin-tour-sign-in.png'));
       expect(tester.takeException(), isNull);
     });

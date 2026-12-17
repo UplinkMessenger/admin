@@ -82,6 +82,7 @@ const adminLookCss = '''
   --glacier-focus-ring: oklch(0.84 0.06 236);
   --glacier-segment-track: oklch(0.13 0.005 250);
   --glacier-segment-thumb: oklch(0.34 0.016 250);
+  --app-on-segment: var(--app-ink);
   --glacier-slider-thumb: var(--glacier-gray-12);
 
   --glacier-danger-solid: oklch(0.68 0.2 27);

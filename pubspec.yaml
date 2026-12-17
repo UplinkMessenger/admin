@@ -88,14 +88,18 @@ flutter:
     - assets/css/app.css
     # Overlays that play in place of a drawn effect, where one has been added (docs/effects.md).
     - assets/effects/
-    # The sticker packs, made from the effects' ghost by tool/sticker_packs.py (lib/stickers.dart).
-    - assets/stickers/ghost/
+    # Packs offered in the sticker picker (lib/stickers.dart).
+    - assets/stickers/uplink/
     - assets/stickers/love/
     - assets/stickers/party/
     - assets/stickers/sweet/
     - assets/stickers/mischief/
+    # Older chats can reference a retired sticker by name alone.
+    - assets/legacy/ghost/
     # The app's own mark, cut from its icon (tool/app_icon.py).
     - assets/art/
+    # The Orbit scene shared by signup and sign-in.
+    - assets/art/orbit/
     # The app's words in each language but English, which is in the code (lib/l10n/words.dart, tool/l10n.dart).
     - assets/l10n/
     # The interface sounds, made by tool/ui_sounds.py (lib/sounds.dart).
