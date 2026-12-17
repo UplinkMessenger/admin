@@ -331,7 +331,11 @@ void main() {
       await pump(tester, const AdminHome(), dark: true);
       home(tester).choose((kind: AdminKind.circle, id: c['book']!.seed));
       await settle(tester);
-      for (final section in ['roles', 'members', 'invite', 'spaces', 'automod']) {
+      await tap(tester, find.byKey(const ValueKey('circle-settings-tab-members')));
+      await expectLater(find.byType(AdminHome), matchesGoldenFile('shots/admin-tour-circle-members.png'));
+      await tap(tester, find.byKey(const ValueKey('circle-view-roles')));
+      await expectLater(find.byType(AdminHome), matchesGoldenFile('shots/admin-tour-circle-roles.png'));
+      for (final section in ['invite', 'spaces', 'automod']) {
         await tap(tester, find.byKey(ValueKey('circle-settings-tab-$section')));
         await expectLater(find.byType(AdminHome), matchesGoldenFile('shots/admin-tour-circle-$section.png'));
       }
