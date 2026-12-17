@@ -20,6 +20,7 @@ import 'package:uplink_admin/ui/admin_home.dart';
 import 'package:uplink_admin/ui/admin_notice.dart';
 import 'package:uplink_admin/ui/blueprint.dart' show BlueprintGround, adminAttrs, installAdminLook;
 import 'package:uplink_admin/ui/pane_frame.dart' show embedSnippet;
+import 'package:uplink_admin/ui/widget_script.g.dart';
 import 'package:uplink_admin/ui/sdk_pane.dart';
 import 'package:uplink_admin/ui/admin_welcome.dart' show AdminFramedPage;
 
@@ -393,8 +394,10 @@ void main() {
     });
 
     test('the HTML for a page is the SDK dashboard\'s', () {
+      expect(uplinkChatTag, contains('integrity="sha384-'));
+      expect(uplinkChatTag, contains('crossorigin="anonymous" defer'));
       expect(embedSnippet('https://satellite.im/join/#ab', mode: 'feed', theme: 'dark'),
-          '<script src="https://satellite.im/sdk/uplink-chat.js" defer></script>\n<uplink-chat space="https://satellite.im/join/#ab" mode="feed" theme="dark"></uplink-chat>');
+          '$uplinkChatTag\n<uplink-chat space="https://satellite.im/join/#ab" mode="feed" theme="dark"></uplink-chat>');
       expect(embedSnippet('x"<'), contains('space="x&quot;&lt;"'));
     });
 

@@ -11,6 +11,7 @@ import 'package:ghost_messaging/art/lucide.g.dart';
 
 import 'admin_kit.dart';
 import 'blueprint.dart' show adminUplink;
+import 'widget_script.g.dart';
 
 /// A pane's own pages: what Uplink's screens open (a role, a person's role, a space's invite) opens over the pane,
 /// not over the admin's sidebar, with its way back; the pane's first page has none, as a page beside Uplink's list
@@ -149,15 +150,11 @@ class WhoPostsCard extends StatelessWidget {
   }
 }
 
-/// Where the SDK's `<uplink-chat>` is served from.
-const uplinkChatScript = 'https://satellite.im/sdk/uplink-chat.js';
-
-/// The HTML that puts [link]'s space on a page, as the SDK's dashboard writes it (uplink-sdk/web/src/model.ts
-/// embedSnippet).
+/// The two-line website embed using the same pinned script as the public guide.
 String embedSnippet(String link, {String mode = 'chat', String theme = 'auto'}) {
   String attr(String s) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
   final attrs = ['space="${attr(link)}"', if (mode != 'chat') 'mode="${attr(mode)}"', if (theme != 'auto') 'theme="${attr(theme)}"'];
-  return '<script src="$uplinkChatScript" defer></script>\n<uplink-chat ${attrs.join(' ')}></uplink-chat>';
+  return '$uplinkChatTag\n<uplink-chat ${attrs.join(' ')}></uplink-chat>';
 }
 
 /// The space's link and the HTML that puts it on a website, each to copy.
@@ -191,7 +188,7 @@ class _EmbedCardState extends State<EmbedCard> {
     return AdminCard(
       hue: AdminHues.sdk,
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        AdminCardHead(icon: Lucide.code, hue: AdminHues.sdk, title: 'On your website', subtitle: 'The link, and the HTML that puts this space on a page', end: AdminButton(label: 'Copy link', icon: Lucide.link, onPressed: () => _copy(widget.link, 'Link'))),
+        AdminCardHead(icon: Lucide.code, hue: AdminHues.sdk, title: 'On your website', subtitle: 'Anyone with the link can read this room. Keep your owner key private.', end: AdminButton(label: 'Copy link', icon: Lucide.link, onPressed: () => _copy(widget.link, 'Link'))),
         mono(widget.link, key: const ValueKey('admin-embed-link')),
         SizedBox(height: t.space(3)),
         Row(children: [
