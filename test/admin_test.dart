@@ -331,12 +331,10 @@ void main() {
       await pump(tester, const AdminHome(), dark: true);
       home(tester).choose((kind: AdminKind.circle, id: c['book']!.seed));
       await settle(tester);
-      await tap(tester, find.byKey(const ValueKey('circle-settings-tab-members')));
-      await expectLater(find.byType(AdminHome), matchesGoldenFile('shots/admin-tour-circle-members.png'));
-      await tap(tester, find.byKey(const ValueKey('circle-view-roles')));
-      await expectLater(find.byType(AdminHome), matchesGoldenFile('shots/admin-tour-circle-roles.png'));
-      for (final section in ['invite', 'spaces', 'automod']) {
-        await tap(tester, find.byKey(ValueKey('circle-settings-tab-$section')));
+      for (final section in ['members', 'roles', 'invite', 'spaces', 'automod']) {
+        final target = section == 'roles' ? 'circle-view-roles' : 'circle-settings-tab-$section';
+        await tap(tester, find.byKey(ValueKey(target)));
+        if (section == 'roles') expect(find.byKey(const ValueKey('circle-role-new')), findsOneWidget);
         await expectLater(find.byType(AdminHome), matchesGoldenFile('shots/admin-tour-circle-$section.png'));
       }
       await tap(tester, find.descendant(of: find.byKey(const ValueKey('admin-pane-tabs')), matching: find.text('Chats')));

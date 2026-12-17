@@ -95,7 +95,7 @@ class AdminFramedPage extends StatelessWidget {
         padding: EdgeInsets.all(t.space(6)),
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 544, maxHeight: 780),
+            constraints: const BoxConstraints(maxWidth: 684, maxHeight: 760),
             child: AdminFrame(child: GlacierScope(classes: const {adminUplink}, child: child)),
           ),
         ),

@@ -174,9 +174,11 @@ TokenSheet installAdminLook(TokenSheet sheet) {
   return sheet;
 }
 
-/// The page attributes the admin is drawn with: Uplink's for this person, always dark and the blueprint, its corners
-/// left square whatever Uplink's rounding is set to.
-Map<String, String> adminAttrs(AppState state) => {...ghostAttrs(state, 'desktop'), 'theme': 'dark', 'theme-preset': 'blueprint'}..remove('rounding');
+/// Blueprint has its own square corners and sidebar styles. Keep Uplink's
+/// font choice, but don't inherit the selected theme's Graphite layout.
+Map<String, String> adminAttrs(AppState state) => {...ghostAttrs(state, 'desktop'), 'theme': 'dark', 'theme-preset': 'blueprint'}
+  ..remove('rounding')
+  ..remove('desktop-layout');
 
 /// The admin's colours for what things are, retuned to read on the sheet: blue for what is chosen, and green, red and
 /// amber only where they mean something (here, banned, made with the SDK).
