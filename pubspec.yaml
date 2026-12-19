@@ -114,6 +114,7 @@ flutter:
     - assets/cosmetics/names/
     - assets/cosmetics/effects/
     - assets/cosmetics/frames/
+    - assets/cosmetics/nameplates/
     # The packs' pictures, shown as one is given (lib/ui/pack_gift.dart).
     - assets/cosmetics/packs/
     # Every emoji with its names, keywords and skin tones, for the app's own picker (lib/emoji_data.dart; emojibase,
