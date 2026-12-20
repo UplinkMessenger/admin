@@ -26,7 +26,14 @@ class FileSdkKeep implements SdkKeep {
   final PrivateFileWriter _writer;
 
   @override
-  Future<String?> read() async => await file.exists() ? file.readAsString() : null;
+  Future<String?> read() async {
+    if (await FileSystemEntity.isLink(file.path)) throw const PrivateFileException('Unexpected link in owner key store.');
+    try {
+      return await file.readAsString();
+    } on PathNotFoundException {
+      return null;
+    }
+  }
 
   @override
   Future<void> write(String json) => _writer.writePrivateFile(file, json);

@@ -121,6 +121,10 @@ class _Sidebar extends StatelessWidget {
                   ),
                 _heading(t, 'Spaces'),
                 for (final s in spaces) _row(context, (kind: AdminKind.space, id: s.seed), label: s.name, lead: AdminDisc(spaceKindIcon(s.kind), AdminHues.space, size: 22, iconSize: 13), hue: AdminHues.space),
+                if (SdkSpaces.instance.loadFailed) ...[
+                  const AdminNote('Could not read your space owner keys. Restore access before editing them.', hue: AdminHues.danger),
+                  AdminButton(label: 'Retry loading keys', onPressed: SdkSpaces.instance.retryLoad),
+                ],
                 for (final e in sdk) _row(context, (kind: AdminKind.sdk, id: e.id), label: e.space.name, lead: const AdminDisc(Lucide.code, AdminHues.sdk, size: 22, iconSize: 13), hue: AdminHues.sdk, tag: 'SDK'),
                 _row(context, (kind: AdminKind.addSdk, id: ''), label: 'Add a space by its link', lead: BlueprintDashed(child: SizedBox(width: 22, height: 22, child: Center(child: AppIcon(Lucide.plus, size: 12, color: t.color('app-ink-3'))))), hue: AdminHues.sdk),
               ],

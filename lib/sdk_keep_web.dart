@@ -13,5 +13,8 @@ class BrowserSdkKeep implements SdkKeep {
   Future<String?> read() => store.readSealed(_name);
 
   @override
-  Future<void> write(String json) => store.writeSealed(_name, json);
+  Future<void> write(String json) async {
+    await store.writeSealed(_name, json);
+    if (await read() != json) throw StateError('The browser could not confirm the owner key update.');
+  }
 }

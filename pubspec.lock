@@ -877,6 +877,13 @@ packages:
       relative: true
     source: path
     version: "0.13.59"
+  uplink_plugin_sdk:
+    dependency: transitive
+    description:
+      path: "../../packages/uplink_plugin_sdk"
+      relative: true
+    source: path
+    version: "1.0.0"
   uplink_routes:
     dependency: transitive
     description:

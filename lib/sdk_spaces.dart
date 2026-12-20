@@ -114,67 +114,108 @@ class SdkSpaces extends ChangeNotifier {
 
   SdkSpace? byId(String id) => _all.where((s) => s.id == id).firstOrNull;
 
-  /// Reads what [keep] has.
-  Future<void> load(SdkKeep keep) async {
-    _keep = keep;
-    _all.clear();
-    try {
-      final text = await keep.read();
-      if (text != null) {
-        final j = jsonDecode(text);
-        if (j is List) {
-          for (final e in j) {
-            final s = SdkSpace.fromJson(e);
-            if (s != null) _all.add(s);
+  bool _loadFailed = false;
+  bool get loadFailed => _loadFailed;
+
+  Future<void> _pending = Future.value();
+
+  Future<T> _serialize<T>(Future<T> Function() operation) {
+    final result = _pending.then((_) => operation());
+    _pending = result.then<void>((_) {}, onError: (Object _) {});
+    return result;
+  }
+
+  /// Publish only a complete list. A read failure must never turn into a
+  /// successful write of an empty or partial replacement.
+  Future<void> load(SdkKeep keep) => _serialize(() async {
+        _keep = keep;
+        final next = <SdkSpace>[];
+        try {
+          final text = await keep.read();
+          final ids = <String>{};
+          if (text != null) {
+            for (final e in jsonDecode(text) as List) {
+              final s = SdkSpace.fromJson(e);
+              if (s == null || !ids.add(s.id) || sdkSpaceProblem(s.link, s.keyHex) != null) throw const FormatException();
+              next.add(s);
+            }
           }
+        } catch (_) {
+          _loadFailed = true;
+          notifyListeners();
+          return;
         }
-      }
-    } catch (_) {}
-    notifyListeners();
+        final previous = _all.toList();
+        _all
+          ..clear()
+          ..addAll(next);
+        _loadFailed = false;
+        notifyListeners();
+        for (final entry in previous) {
+          await entry.close();
+        }
+      });
+
+  Future<void> retryLoad() => load(_keep!);
+
+  void _requireReady() {
+    if (_loadFailed || _keep == null) throw const SdkSaveError('Restore access to the saved keys and retry loading them first.');
   }
 
-  /// Adds the space at [link] with its owner's [keyHex]; its id, or the same space's where it was added before.
-  /// Throws [ArgumentError] with [sdkSpaceProblem]'s words where they can't be added.
-  Future<String> add(String link, String keyHex, {String as = 'Team', String? hub}) async {
-    final problem = sdkSpaceProblem(link, keyHex);
-    if (problem != null) throw ArgumentError(problem);
-    final space = VoiceChannel.fromLink(link.trim())!;
-    final had = _all.where((s) => s.space.seed == space.seed).firstOrNull;
-    if (had != null) return had.id;
-    final s = SdkSpace(id: space.seed.substring(0, 12), link: link.trim(), keyHex: keyHex.trim().toLowerCase(), as: as.trim().isEmpty ? 'Team' : as.trim(), hub: hub?.trim().isEmpty ?? true ? null : hub!.trim());
-    _all.add(s);
-    await _save();
-    notifyListeners();
-    return s.id;
+  Future<void> _save(List<Map<String, Object?>> entries) async {
+    _requireReady();
+    try {
+      await _keep!.write(jsonEncode(entries));
+    } catch (_) {
+      throw const SdkSaveError('Could not save the change. Check storage access and retry. Keep a copy of your owner key.');
+    }
   }
 
-  /// Forgets [id] here (the space itself goes on, and its key is only taken off this computer).
-  Future<void> remove(String id) async {
-    final s = byId(id);
-    if (s == null) return;
-    _all.remove(s);
-    await s.close();
-    await _save();
-    notifyListeners();
-  }
+  Future<String> add(String link, String keyHex, {String as = 'Team', String? hub}) => _serialize(() async {
+        _requireReady();
+        final problem = sdkSpaceProblem(link, keyHex);
+        if (problem != null) throw ArgumentError(problem);
+        final space = VoiceChannel.fromLink(link.trim())!;
+        final had = _all.where((s) => s.space.seed == space.seed).firstOrNull;
+        if (had != null) return had.id;
+        final s = SdkSpace(id: space.seed.substring(0, 12), link: link.trim(), keyHex: keyHex.trim().toLowerCase(), as: as.trim().isEmpty ? 'Team' : as.trim(), hub: hub?.trim().isEmpty ?? true ? null : hub!.trim());
+        await _save([for (final entry in _all) entry.toJson(), s.toJson()]);
+        _all.add(s);
+        notifyListeners();
+        return s.id;
+      });
 
-  /// Changes the name posts from here go under.
-  Future<void> rename(String id, String as) async {
-    final s = byId(id);
-    if (s == null || as.trim().isEmpty) return;
-    s.as = as.trim();
-    s._room?.name = s.as;
-    await _save();
-    notifyListeners();
-  }
+  Future<void> remove(String id) => _serialize(() async {
+        _requireReady();
+        final s = byId(id);
+        if (s == null) return;
+        await _save([for (final e in _all) if (e != s) e.toJson()]);
+        _all.remove(s);
+        notifyListeners();
+        await s.close();
+      });
 
-  Future<void> _save() async => _keep?.write(jsonEncode([for (final s in _all) s.toJson()]));
+  Future<void> rename(String id, String as) => _serialize(() async {
+        _requireReady();
+        final s = byId(id);
+        if (s == null || as.trim().isEmpty) return;
+        await _save([for (final e in _all) {...e.toJson(), if (s == e) 'as': as.trim()}]);
+        s.as = as.trim();
+        s._room?.name = s.as;
+        notifyListeners();
+      });
 
   @visibleForTesting
   void clearForTest() {
     _all.clear();
     _keep = null;
+    _loadFailed = false;
   }
+}
+
+class SdkSaveError implements Exception {
+  const SdkSaveError(this.message);
+  final String message;
 }
 
 /// A new space for a website, as the SDK makes one (uplink-sdk/js/src/space.ts Space.create): a texting space named

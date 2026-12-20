@@ -107,8 +107,12 @@ class _HereCardState extends State<_HereCard> {
                       'Forget ${e.space.name} on this computer? Keep its key somewhere else first if you want it back.',
                   choices: [
                     Choice('Forget', Lucide.trash2, () async {
-                      await SdkSpaces.instance.remove(e.id);
-                      widget.onGone();
+                      try {
+                        await SdkSpaces.instance.remove(e.id);
+                        if (mounted) widget.onGone();
+                      } on SdkSaveError catch (err) {
+                        if (context.mounted) toast(context, err.message, tone: GlacierToastTone.danger);
+                      }
                     }, danger: true),
                   ],
                 ),
@@ -121,7 +125,12 @@ class _HereCardState extends State<_HereCard> {
   }
 
   Future<void> _rename() async {
-    await SdkSpaces.instance.rename(widget.entry.id, _as.text);
+    try {
+      await SdkSpaces.instance.rename(widget.entry.id, _as.text);
+    } on SdkSaveError catch (err) {
+      if (mounted) toast(context, err.message, tone: GlacierToastTone.danger);
+      return;
+    }
     if (mounted) toast(context, 'Posts from here go under ${widget.entry.as}');
   }
 }
@@ -159,8 +168,11 @@ class _AddSdkPaneState extends State<AddSdkPane> {
     });
     try {
       final id = await SdkSpaces.instance.add(_link.text, _key.text, as: _as.text, hub: _hub.text);
+      if (!mounted) return;
       _key.clear();
       widget.onAdded(id);
+    } on SdkSaveError catch (err) {
+      if (mounted) setState(() => _problem = err.message);
     } on ArgumentError catch (e) {
       if (mounted) setState(() => _problem = '${e.message}');
     } finally {
