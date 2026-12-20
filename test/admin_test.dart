@@ -359,6 +359,7 @@ void main() {
   group('SDK spaces', () {
     late Directory dir;
     setUp(() {
+      SdkSpaces.instance.clearForTest();
       dir = Directory.systemTemp.createTempSync('admin-sdk');
     });
     tearDown(() {
@@ -428,10 +429,8 @@ void main() {
       await until(tester, () => find.textContaining('isn\'t this space\'s owner\'s').evaluate().isNotEmpty);
       expect(find.textContaining('isn\'t this space\'s owner\'s'), findsOneWidget);
       await tester.enterText(field('admin-add-key'), NetCrypto.hex(owner.scalar));
-      await tester.runAsync(() async {
-        await tester.tap(find.byKey(const ValueKey('admin-add-go')));
-        await Future<void>.delayed(const Duration(milliseconds: 200));
-      });
+      await tester.tap(find.byKey(const ValueKey('admin-add-go')));
+      await until(tester, () => added != null);
       await settle(tester);
       expect(added, isNotNull);
       expect(SdkSpaces.instance.byId(added!)!.space.name, 'Launch chat');

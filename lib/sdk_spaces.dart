@@ -207,6 +207,9 @@ class SdkSpaces extends ChangeNotifier {
 
   @visibleForTesting
   void clearForTest() {
+    // A completed future can still schedule work on the last widget test's
+    // fake clock. Start each fixture with a queue on its own clock.
+    _pending = Future<void>.value();
     _all.clear();
     _keep = null;
     _loadFailed = false;
