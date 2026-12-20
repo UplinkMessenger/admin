@@ -1,6 +1,6 @@
 PODS:
   - FlutterMacOS (1.0.0)
-  - media_kit_libs_macos_video (1.0.4):
+  - media_kit_libs_macos_video (1.1.4.1):
     - FlutterMacOS
   - media_kit_video (0.0.1):
     - FlutterMacOS
@@ -20,7 +20,7 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   FlutterMacOS: c232990155153907050900a2e175c7773903ba4e
-  media_kit_libs_macos_video: 85a23e549b5f480e72cae3e5634b5514bc692f65
+  media_kit_libs_macos_video: 4de0e787471c594dd44f3f9a78c092aa8d17efa3
   media_kit_video: fa6564e3799a0a28bff39442334817088b7ca758
 
 PODFILE CHECKSUM: 1e95c36afbfd1cb6423ceca4de7a8e1b256fb6ac
