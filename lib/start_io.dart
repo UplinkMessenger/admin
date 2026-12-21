@@ -4,7 +4,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/widgets.dart';
-import 'package:ghost_messaging/accent.dart' show AccentSheets;
+import 'package:ghost_messaging/appearance/accent.dart' show AccentSheets;
 import 'package:ghost_messaging/account/account.dart' show AppAccountProfiles;
 import 'package:ghost_messaging/app_state.dart';
 import 'package:ghost_messaging/kit/settings_css.dart' show installSettingsStyles;

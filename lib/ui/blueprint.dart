@@ -16,7 +16,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 import 'package:ghost_messaging/app_state.dart';
 import 'package:ghost_messaging/kit/settings_css.dart' show appendTokenRules;
-import 'package:ghost_messaging/looks.dart' show ghostAttrs;
+import 'package:ghost_messaging/appearance/looks.dart' show ghostAttrs;
 import 'package:glacier/glacier.dart';
 
 const adminLookCss = '''

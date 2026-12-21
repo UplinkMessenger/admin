@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:ghost_messaging/accent.dart' show AccentSheets;
+import 'package:ghost_messaging/appearance/accent.dart' show AccentSheets;
 import 'package:ghost_messaging/account/account.dart' show Account;
 import 'package:ghost_messaging/app_state.dart';
 import 'package:ghost_messaging/l10n/words.dart';
