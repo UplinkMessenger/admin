@@ -305,7 +305,7 @@ packages:
   ghost_relay:
     dependency: transitive
     description:
-      path: "../../relay"
+      path: "../../services/relay"
       relative: true
     source: path
     version: "0.1.0"

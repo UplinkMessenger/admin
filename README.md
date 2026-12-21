@@ -10,8 +10,8 @@ cd apps/admin
 flutter run -d macos
 flutter test                    # --update-goldens writes test/shots/admin-*.png
 
-node tool/build-web.mjs --admin                          # from the checkout's top: build/web-admin
-node tool/deploy-site.mjs --admin build/web-admin        # the site, and this at satellite.im/app/admin/
+node tool/build/build-web.mjs --admin                          # from the checkout's top: build/web-admin
+node tool/release/deploy-site.mjs --admin build/web-admin        # the site, and this at satellite.im/app/admin/
 ```
 
 ## How it looks

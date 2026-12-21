@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// Uplink Admin's page in a browser is served under Uplink's web app's block (tool/deploy-site.mjs --admin), which
+/// Uplink Admin's page in a browser is served under Uplink's web app's block (tool/release/deploy-site.mjs --admin), which
 /// sends Uplink's page's policy as a header: its own page says the same, word for word, and carries Uplink's own
 /// password worker and loader, linked from web/.
 void main() {

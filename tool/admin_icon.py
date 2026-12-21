@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Uplink Admin's icon from one square picture (art/app-icon.png), as the app's tool/app_icon.py makes Uplink's, and
+Uplink Admin's icon from one square picture (art/app-icon.png), as the app's tool/generators/app_icon.py makes Uplink's, and
 with its Mac outline (mac_icon: macOS's superellipse, a soft shadow, a touch of blue so the catalog keeps it as
 colour).
 
