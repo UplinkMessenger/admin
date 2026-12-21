@@ -298,7 +298,7 @@ packages:
   ghost_messaging:
     dependency: "direct main"
     description:
-      path: "../.."
+      path: "../uplink"
       relative: true
     source: path
     version: "0.15.13+330"

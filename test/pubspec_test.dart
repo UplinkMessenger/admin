@@ -98,7 +98,7 @@ void main() {
 
   setUpAll(() {
     adminDoc = _loadPubspec('pubspec.yaml');
-    appDoc = _loadPubspec('../../pubspec.yaml');
+    appDoc = _loadPubspec('../uplink/pubspec.yaml');
     adminFlutter = _flutterSection(adminDoc, 'apps/admin/pubspec.yaml');
     appFlutter = _flutterSection(appDoc, 'pubspec.yaml');
   });

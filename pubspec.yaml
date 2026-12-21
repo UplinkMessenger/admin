@@ -12,7 +12,7 @@ dependencies:
   # The app itself: its account, circles and spaces, and the screens that change them (circle settings, roles, members
   # and bans, the chat), the same code rather than a copy, as Uplink Relay does (apps/relay/README.md).
   ghost_messaging:
-    path: ../..
+    path: ../uplink
   glacier:
     path: ../../packages/glacier
   window_manager: ^0.6.0

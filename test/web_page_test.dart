@@ -9,12 +9,12 @@ void main() {
   String policy(String page) => RegExp(r'http-equiv="Content-Security-Policy" content="([^"]+)"').firstMatch(File(page).readAsStringSync())!.group(1)!;
 
   test('the page\'s policy is Uplink\'s', () {
-    expect(policy('web/index.html'), policy('../../web/index.html'));
+    expect(policy('web/index.html'), policy('../uplink/web/index.html'));
   });
 
   test('the worker and the loader are Uplink\'s own', () {
     for (final f in ['argon2id.js', 'flutter_bootstrap.js']) {
-      expect(File('web/$f').readAsStringSync(), File('../../web/$f').readAsStringSync(), reason: f);
+      expect(File('web/$f').readAsStringSync(), File('../uplink/web/$f').readAsStringSync(), reason: f);
     }
   });
 }
