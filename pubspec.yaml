@@ -38,7 +38,7 @@ flutter:
   # GPU shaders (FragmentProgram): the Ion Thruster name effect (lib/ui/ion_name.dart).
   shaders:
     - shaders/ion_name.frag
-    # The nameplates' moving panels (lib/ui/name_tag_inline.dart), every effect in one.
+    # The nameplates' moving panels (lib/ui/name_tags/name_tag_inline.dart), every effect in one.
     - shaders/plates/plate.frag
     # The gift name effects (lib/ui/shader_name.dart), one each.
     - shaders/names/prism.frag
@@ -117,7 +117,7 @@ flutter:
     - assets/cosmetics/nameplates/
     # The packs' pictures, shown as one is given (lib/ui/pack_gift.dart).
     - assets/cosmetics/packs/
-    # Every emoji with its names, keywords and skin tones, for the app's own picker (lib/emoji_data.dart; emojibase,
+    # Every emoji with its names, keywords and skin tones, for the app's own picker (lib/emoji/emoji_data.dart; emojibase,
     # MIT, assets/emoji/LICENSE-emojibase).
     - assets/emoji/emoji.tsv
   fonts:
@@ -139,7 +139,7 @@ flutter:
         - asset: assets/fonts/AtkinsonHyperlegibleNextVariable-latin.ttf
         - asset: assets/fonts/AtkinsonHyperlegibleNextVariable-latin-Italic.ttf
           style: italic
-    # The emoji sets the person chooses between (lib/emoji_sets.dart, assets/emoji/LICENSES.md).
+    # The emoji sets the person chooses between (lib/emoji/emoji_sets.dart, assets/emoji/LICENSES.md).
     - family: Ghost Emoji Noto
       fonts:
         - asset: assets/emoji/NotoColor.ttf

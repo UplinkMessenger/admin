@@ -7,7 +7,7 @@ import 'package:ghost_messaging/ui/common.dart' show PaneRoot, toast;
 import 'package:ghost_messaging/voice/hangout.dart';
 import 'package:ghost_messaging/voice/roles.dart';
 import 'package:glacier/glacier.dart';
-import 'package:ghost_messaging/art/lucide.g.dart';
+import 'package:ghost_messaging/art/app_icon.dart';
 
 import 'admin_kit.dart';
 import 'blueprint.dart' show adminUplink;

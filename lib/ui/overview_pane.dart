@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 import 'package:ghost_messaging/art/app_icon.dart';
-import 'package:ghost_messaging/art/lucide.g.dart';
 import 'package:ghost_messaging/circles/circles.dart';
 import 'package:ghost_messaging/kit/settings_type.dart' show pageText;
 import 'package:ghost_messaging/ui/circles/circle_face.dart' show CircleFace, spaceKindIcon, spaceKindTitle;

@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:ghost_messaging/accent.dart' show AccentSheets;
 import 'package:ghost_messaging/app_state.dart';
-import 'package:ghost_messaging/emoji_sets.dart' show emojiFamilyOf, ensureEmojiFont;
+import 'package:ghost_messaging/emoji/emoji_sets.dart' show emojiFamilyOf, ensureEmojiFont;
 import 'package:ghost_messaging/kit/settings_css.dart' show installSettingsStyles;
 import 'package:ghost_messaging/l10n/words.dart';
 import 'package:ghost_messaging/net/net.dart';

@@ -5,7 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:ghost_messaging/kit/settings_type.dart' show pageText;
 import 'package:ghost_messaging/ui/common.dart' show Choice, showChoices, toast;
 import 'package:glacier/glacier.dart';
-import 'package:ghost_messaging/art/lucide.g.dart';
+import 'package:ghost_messaging/art/app_icon.dart';
 
 import '../sdk_spaces.dart';
 import 'admin_kit.dart';

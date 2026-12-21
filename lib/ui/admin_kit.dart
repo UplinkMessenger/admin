@@ -151,8 +151,7 @@ class AdminPlaceHead extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    // In a card of its own, as everything here is (Matt, 2026-12-11: "make sure all content is inside a container as
-    // well nothing should be \"floating\" in the admin UI").
+    // In a card of its own, as everything here is.
     return Padding(
       padding: EdgeInsets.only(bottom: t.space(3)),
       child: AdminCard(

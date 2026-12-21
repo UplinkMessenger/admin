@@ -323,7 +323,6 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    // Matt, 2026-12-11: "make sure nothing uses the default styling, it should all use the admin styling so it's clear".
     // Uplink's own circle settings and chats, drawn in the admin's look.
     testWidgets('Uplink\'s own screens shown here are drawn in the admin\'s look', tags: const ['golden'], (tester) async {
       final cast = _Cast();

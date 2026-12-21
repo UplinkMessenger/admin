@@ -1,7 +1,6 @@
-/// Uplink Admin's look: the blueprint of bluebulls (Matt, 2026-12-11: "look at the UI of bluebulls on my desktop with
-/// the blueprint and square edges and how it tweaks glacier UI. Use this style UI instead of the admin dashboard and
-/// try to place more on one screen"). A drafting sheet in the dark: near-black ground under a barely-there grey-blue
-/// grid, cool grey linework, a steel blue used sparingly, square corners, flat hard-edged shadows, no frosted glass,
+/// Uplink Admin's look: the blueprint of bluebulls. A drafting sheet in the dark: near-black ground under a
+/// barely-there grey-blue grid, cool grey linework, a steel blue used sparingly, square corners, flat hard-edged
+/// shadows, no frosted glass,
 /// compact controls; panels framed by hairlines with registration marks on their corners, headed by small mono
 /// capitals.
 ///

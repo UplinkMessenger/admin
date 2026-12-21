@@ -5,7 +5,7 @@ import 'package:ghost_messaging/ui/account_screens.dart' show SignInScreen;
 import 'package:ghost_messaging/ui/common.dart' show push;
 import 'package:ghost_messaging/ui/computers.dart' show PairButton;
 import 'package:glacier/glacier.dart';
-import 'package:ghost_messaging/art/lucide.g.dart';
+import 'package:ghost_messaging/art/app_icon.dart';
 
 import 'admin_kit.dart';
 import 'blueprint.dart';

@@ -5,7 +5,6 @@ import 'package:ghost_messaging/me/me.dart';
 import 'package:ghost_messaging/net/carrier.dart' show CarrierState;
 import 'package:ghost_messaging/net/net.dart';
 import 'package:ghost_messaging/art/app_icon.dart';
-import 'package:ghost_messaging/art/lucide.g.dart';
 import 'package:ghost_messaging/ui/account_screens.dart' show askSignOut;
 import 'package:ghost_messaging/ui/common.dart' show IconTap;
 import 'package:ghost_messaging/ui/circles/circle_face.dart' show CircleFace, spaceKindIcon;

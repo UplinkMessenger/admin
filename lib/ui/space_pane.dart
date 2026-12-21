@@ -10,7 +10,6 @@ import 'package:ghost_messaging/voice/voice.dart' show VoiceChannel;
 import 'package:ghost_messaging/ui/automod_screens.dart' show SpaceAutomodScreen;
 import 'package:glacier/glacier.dart';
 import 'package:ghost_messaging/art/app_icon.dart';
-import 'package:ghost_messaging/art/lucide.g.dart';
 
 import 'admin_kit.dart';
 import 'pane_frame.dart';

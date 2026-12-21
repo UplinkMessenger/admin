@@ -7,7 +7,6 @@ import 'package:ghost_messaging/ui/circles/circle_face.dart' show CircleFace;
 import 'package:ghost_messaging/ui/common.dart' show Choice, showChoices, toast;
 import 'package:glacier/glacier.dart';
 import 'package:ghost_messaging/art/app_icon.dart';
-import 'package:ghost_messaging/art/lucide.g.dart';
 
 import '../admin_model.dart';
 import 'admin_kit.dart';
