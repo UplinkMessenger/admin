@@ -74,7 +74,7 @@ class PaneBody extends StatelessWidget {
 }
 
 /// Who may post in a space: everyone, members with newcomers only commenting under posts (a feed's), or only those
-/// given a role, newcomers reading along. As the SDK's dashboard set it (uplink-sdk/web/src/admin.ts setWho): by the
+/// given a role, newcomers reading along. As the SDK's dashboard set it (sdk/web/src/admin.ts setWho): by the
 /// role newcomers join as.
 enum WhoPosts { all, comment, some }
 
