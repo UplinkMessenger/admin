@@ -98,8 +98,25 @@ flutter:
     - assets/legacy/ghost/
     # The app's own mark, cut from its icon (tool/app_icon.py).
     - assets/art/
-    # The Orbit scene shared by signup and sign-in.
-    - assets/art/orbit/
+    # The Orbit scene of signup and sign-in (lib/ui/orbit), each picture where it is drawn (apps/admin/test/pubspec_test.dart).
+    - assets/art/orbit/cirrus.webp
+    - assets/art/orbit/crystal-lake.webp
+    - assets/art/orbit/east.webp
+    - assets/art/orbit/havens.webp
+    - assets/art/orbit/island.webp
+    - assets/art/orbit/peaks.webp
+    # The splash as the app starts, on a computer and on an iPhone paired with a phone (lib/desktop/ui/launch_splash.dart).
+    - path: assets/art/orbit/launch-cloudbank.webp
+      platforms: [macos, windows, linux, ios]
+    - path: assets/art/orbit/launch-sky.webp
+      platforms: [macos, windows, linux, ios]
+    # What stands outside the page, in the clear part of a Mac's window.
+    - path: assets/art/orbit/debris.webp
+      platforms: [macos]
+    - path: assets/art/orbit/launch-islands.webp
+      platforms: [macos]
+    - path: assets/art/orbit/shore.webp
+      platforms: [macos]
     # The app's words in each language but English, which is in the code (lib/l10n/words.dart, tool/l10n.dart).
     - assets/l10n/
     # The interface sounds, made by tool/ui_sounds.py (lib/sounds.dart).

@@ -146,6 +146,41 @@ void main() {
     }
   });
 
+  // The Orbit scene's pictures (lib/ui/orbit), nearly four megabytes: what a copy for each platform carries of them. Only
+  // this says so: Flutter takes the folder's entry beside its files' own without a word and then carries them all
+  // everywhere, and a build for a test has every picture whatever its platforms.
+  test('each platform\'s copy carries the Orbit scene\'s pictures it draws', () {
+    const platforms = ['android', 'ios', 'macos', 'windows', 'linux', 'web'];
+    const folder = 'assets/art/orbit/';
+    Set<String> named(List<String> pictures) => {for (final picture in pictures) '$folder$picture.webp'};
+    final scene = named(['cirrus', 'crystal-lake', 'east', 'havens', 'island', 'peaks']);
+    // As a computer's app starts, and an iPhone's paired with a phone; and outside the page, in a Mac's window.
+    final splash = named(['launch-cloudbank', 'launch-sky']), outside = named(['debris', 'launch-islands', 'shore']);
+    final pictures = [for (final f in Directory(folder).listSync()) if (f.path.endsWith('.webp')) '$folder${f.uri.pathSegments.last}'];
+    for (final (name, flutter) in [('Uplink', appFlutter), ('Uplink Admin', adminFlutter)]) {
+      final listed = <String>[];
+      final carried = <String, Set<String>>{for (final p in platforms) p: {}};
+      for (final entry in flutter['assets'] as YamlList) {
+        final path = '${entry is YamlMap ? entry['path'] : entry}';
+        if (!path.startsWith(folder)) continue;
+        listed.add(path);
+        for (final p in (entry is YamlMap ? entry['platforms'] as YamlList? : null) ?? platforms) {
+          carried['$p']!.addAll(path == folder ? pictures : [path]);
+        }
+      }
+      for (final p in platforms) {
+        final bytes = carried[p]!.fold(0, (sum, file) => sum + File(file).lengthSync());
+        // ignore: avoid_print
+        print('PERF|web6|the Orbit scene\'s pictures in $name for $p|$bytes|bytes');
+      }
+      expect(listed, unorderedEquals(pictures), reason: '$name lists each picture once, and not their folder');
+      for (final p in platforms) {
+        final computer = const {'macos', 'windows', 'linux'}.contains(p);
+        expect(carried[p], {...scene, if (computer || p == 'ios') ...splash, if (p == 'macos') ...outside}, reason: '$name for $p');
+      }
+    }
+  });
+
   test('fonts match the root app (with explicit exceptions) and every font file exists on disk', () {
     final appFonts = _fontFamilies(appFlutter, 'pubspec.yaml');
     final adminFonts = _fontFamilies(adminFlutter, 'apps/admin/pubspec.yaml');
