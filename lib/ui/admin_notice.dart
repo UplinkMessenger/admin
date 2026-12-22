@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:glacier/glacier.dart' show HoverTarget;
 
 import 'blueprint.dart';
 
@@ -80,8 +81,8 @@ class _AdminNoticeState extends State<AdminNotice> {
                                 key: const ValueKey('admin-notice-action'),
                                 behavior: HitTestBehavior.opaque,
                                 onTap: _busy ? null : _go,
-                                child: MouseRegion(
-                                  cursor: _busy ? SystemMouseCursors.basic : SystemMouseCursors.click,
+                                child: HoverTarget(
+                                  enabled: !_busy,
                                   child: Container(
                                     width: double.infinity,
                                     alignment: Alignment.center,

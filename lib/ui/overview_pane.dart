@@ -77,7 +77,7 @@ class OverviewPane extends StatelessWidget {
   }
 }
 
-/// A table's row: pressable, a hairline under it, lit under the pointer.
+/// A table's row: pressable, a hairline under it.
 class AdminRow extends StatelessWidget {
   const AdminRow({super.key, required this.child, this.onPressed, this.semanticLabel, this.last = false, this.dashed = false});
   final Widget child;
@@ -88,21 +88,20 @@ class AdminRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    Widget row(bool hovered) => Container(
+    final row = Container(
           constraints: BoxConstraints(minHeight: t.len('glacier-control-height-md')),
           padding: EdgeInsets.symmetric(horizontal: t.space(3), vertical: t.space(1) + 1),
           decoration: BoxDecoration(
-            color: hovered ? t.color('glacier-hover') : null,
             border: last ? null : Border(bottom: BorderSide(color: t.color('glacier-border-subtle'), width: t.len('glacier-hairline'))),
           ),
           alignment: AlignmentDirectional.centerStart,
           child: child,
         );
-    if (onPressed == null) return row(false);
+    if (onPressed == null) return row;
     return GlacierPressable(
       onPressed: onPressed,
       semanticLabel: semanticLabel,
-      builder: (context, state) => GlacierFocusRing(visible: state.focused, radius: 0, child: row(state.hovered)),
+      builder: (context, state) => GlacierFocusRing(visible: state.focused, radius: 0, child: row),
     );
   }
 }

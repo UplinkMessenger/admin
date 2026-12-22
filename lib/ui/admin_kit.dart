@@ -60,23 +60,23 @@ class AdminCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     final lit = hue ?? Ink.accent;
-    Widget card(bool hovered) => BlueprintCorners(
-          color: hovered || chosen ? lit : null,
+    final card = BlueprintCorners(
+          color: chosen ? lit : null,
           child: Container(
             padding: padding ?? EdgeInsets.all(t.space(3)),
             decoration: BoxDecoration(
-              color: hovered ? Color.alphaBlend(t.color('glacier-hover'), t.color('glacier-surface')) : t.color('glacier-surface'),
-              border: Border.all(color: hovered || chosen ? lit.withValues(alpha: 0.55) : t.color('glacier-border-subtle'), width: t.len('glacier-hairline')),
+              color: t.color('glacier-surface'),
+              border: Border.all(color: chosen ? lit.withValues(alpha: 0.55) : t.color('glacier-border-subtle'), width: t.len('glacier-hairline')),
             ),
             child: child,
           ),
         );
     final press = onPressed;
-    if (press == null) return card(false);
+    if (press == null) return card;
     return GlacierPressable(
       onPressed: press,
       semanticLabel: semanticLabel,
-      builder: (context, state) => GlacierFocusRing(visible: state.focused, radius: 0, child: card(state.hovered)),
+      builder: (context, state) => GlacierFocusRing(visible: state.focused, radius: 0, child: card),
     );
   }
 }
@@ -304,7 +304,7 @@ class AdminButton extends StatelessWidget {
             height: t.len('glacier-control-height-sm'),
             padding: EdgeInsets.symmetric(horizontal: t.space(3)),
             decoration: BoxDecoration(
-              color: filled ? (state.hovered ? Color.alphaBlend(const Color(0x22FFFFFF), h) : h) : (state.hovered ? h.withValues(alpha: 0.1) : null),
+              color: filled ? h : null,
               border: Border.all(color: filled ? h : h.withValues(alpha: 0.4), width: t.len('glacier-hairline')),
             ),
             child: Row(mainAxisSize: MainAxisSize.min, children: [

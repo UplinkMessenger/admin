@@ -157,7 +157,7 @@ class _Sidebar extends StatelessWidget {
           child: Container(
             padding: EdgeInsetsDirectional.fromSTEB(t.space(2), t.space(1) + 1, t.space(2), t.space(1) + 1),
             decoration: BoxDecoration(
-              color: shown ? Ink.accent.withValues(alpha: 0.1) : (state.pressed ? t.color('glacier-active') : (state.hovered ? t.color('glacier-hover') : null)),
+              color: shown ? Ink.accent.withValues(alpha: 0.1) : (state.pressed ? t.color('glacier-active') : null),
               border: BorderDirectional(start: BorderSide(color: shown ? Ink.accent : const Color(0x00000000), width: 2)),
             ),
             child: Row(children: [

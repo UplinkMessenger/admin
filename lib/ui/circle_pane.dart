@@ -129,7 +129,7 @@ class _CircleChatsState extends State<_CircleChats> {
                     margin: EdgeInsets.only(bottom: t.space(1)),
                     padding: EdgeInsets.symmetric(horizontal: t.space(2), vertical: t.space(2)),
                     decoration: BoxDecoration(
-                      color: s == chosen ? AdminHues.circle.withValues(alpha: 0.12) : (state.hovered ? t.color('glacier-hover') : null),
+                      color: s == chosen ? AdminHues.circle.withValues(alpha: 0.12) : null,
                       border: BorderDirectional(start: BorderSide(color: s == chosen ? AdminHues.circle : const Color(0x00000000), width: 2)),
                     ),
                     child: Row(

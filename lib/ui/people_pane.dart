@@ -188,7 +188,7 @@ class _PersonRow extends StatelessWidget {
       builder: (context, state) => Container(
         padding: EdgeInsetsDirectional.fromSTEB(t.space(4) - 2, t.space(2) - 1, t.space(3), t.space(2) - 1),
         decoration: BoxDecoration(
-          color: chosen ? AdminHues.people.withValues(alpha: 0.1) : (state.hovered ? t.color('glacier-hover') : null),
+          color: chosen ? AdminHues.people.withValues(alpha: 0.1) : null,
           border: BorderDirectional(
             start: BorderSide(color: chosen ? AdminHues.people : const Color(0x00000000), width: 2),
             bottom: BorderSide(color: t.color('glacier-border-subtle'), width: t.len('glacier-hairline')),
