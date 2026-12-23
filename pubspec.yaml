@@ -119,6 +119,8 @@ flutter:
     - assets/l10n/
     # The interface sounds, made by tool/ui_sounds.py (lib/sounds.dart).
     - assets/sounds/
+    - assets/sounds/center/
+    - assets/sounds/orbit/
     # Each person's callsign (lib/ui/call_sign.dart), which the shared profile card can play.
     - assets/callsign/
     # The Soundboard plugin's own sounds (tool/soundboard_sounds.py; lib/voice/soundboard.dart).
