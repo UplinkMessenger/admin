@@ -155,7 +155,7 @@ void main() {
     Set<String> named(List<String> pictures) => {for (final picture in pictures) '$folder$picture.webp'};
     final scene = named(['cirrus', 'crystal-lake', 'east', 'havens', 'island', 'peaks']);
     // As a computer's app starts, and an iPhone's paired with a phone; and outside the page, in a Mac's window.
-    final splash = named(['launch-cloudbank', 'launch-sky']), outside = named(['debris', 'launch-islands', 'shore']);
+    final splash = named(['launch-cloudbank', 'launch-sky']), outside = named(['debris', 'shore']);
     final pictures = [for (final f in Directory(folder).listSync()) if (f.path.endsWith('.webp')) '$folder${f.uri.pathSegments.last}'];
     for (final (name, flutter) in [('Uplink', appFlutter), ('Uplink Admin', adminFlutter)]) {
       final listed = <String>[];
