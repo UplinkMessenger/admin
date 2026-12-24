@@ -17,4 +17,15 @@ void main() {
       expect(File('web/$f').readAsStringSync(), File('uplink/apps/uplink/web/$f').readAsStringSync(), reason: f);
     }
   });
+
+  test('a link to the page shows its own card', () {
+    final page = File('web/index.html').readAsStringSync();
+    String? said(String name) => RegExp('<meta (?:property|name)="$name" content="([^"]+)"').firstMatch(page)?.group(1);
+    // The site makes the picture (UplinkMessenger/website's src/share/), at 1200 by 630.
+    const card = 'https://uplinkmessenger.com/art/orbit/app-admin.jpg';
+    expect([said('og:image'), said('twitter:image')], [card, card]);
+    expect([said('og:image:type'), said('og:image:width'), said('og:image:height')], ['image/jpeg', '1200', '630']);
+    expect(said('twitter:card'), 'summary_large_image');
+    expect(said('twitter:image:alt'), said('og:image:alt'));
+  });
 }
