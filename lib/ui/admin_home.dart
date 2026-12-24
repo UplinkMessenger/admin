@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:ghost_messaging/circles/circles.dart';
 import 'package:ghost_messaging/kit/settings_type.dart' show pageText;
 import 'package:ghost_messaging/me/me.dart';
-import 'package:ghost_messaging/net/carrier.dart' show CarrierState;
+import 'package:uplink_routes/carrier.dart' show CarrierState;
 import 'package:ghost_messaging/net/net.dart';
 import 'package:ghost_messaging/art/app_icon.dart';
 import 'package:ghost_messaging/ui/account_screens.dart' show askSignOut;

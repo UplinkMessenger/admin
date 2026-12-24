@@ -15,6 +15,10 @@ dependencies:
     path: ../uplink
   glacier:
     path: ../../packages/glacier
+  uplink_crypto:
+    path: ../../packages/uplink_crypto
+  uplink_routes:
+    path: ../../packages/uplink_routes
   window_manager: ^0.6.0
 
 # As the app's own pubspec: uplink_icons names Glacier by its repository, and the app's submodule is the one used.
