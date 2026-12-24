@@ -1,0 +1,5 @@
+[submodule "uplink"]
+	path = uplink
+	url = https://github.com/UplinkMessenger/Uplink.git
+	branch = main
+	shallow = true

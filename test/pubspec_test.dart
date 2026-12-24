@@ -7,7 +7,7 @@ import 'package:yaml/yaml.dart';
 ///
 /// Rather than comparing the raw text of `flutter:`, this validates `shaders`, `assets`, `fonts`, and `hooks` as parsed
 /// YAML against the root app's `pubspec.yaml` with explicit exceptions, and verifies that every declared entry exists on
-/// disk through `apps/admin`'s asset/shader links.
+/// disk through this repository's asset/shader links.
 
 /// Root app assets intentionally omitted from Uplink Admin.
 const excludedAppAssets = <String>{
@@ -98,9 +98,9 @@ void main() {
 
   setUpAll(() {
     adminDoc = _loadPubspec('pubspec.yaml');
-    appDoc = _loadPubspec('../uplink/pubspec.yaml');
-    adminFlutter = _flutterSection(adminDoc, 'apps/admin/pubspec.yaml');
-    appFlutter = _flutterSection(appDoc, 'pubspec.yaml');
+    appDoc = _loadPubspec('uplink/apps/uplink/pubspec.yaml');
+    adminFlutter = _flutterSection(adminDoc, 'pubspec.yaml');
+    appFlutter = _flutterSection(appDoc, 'Uplink\'s pubspec.yaml');
   });
 
   test('uses-material-design matches the root app', () {
@@ -108,8 +108,8 @@ void main() {
   });
 
   test('shaders match the root app (with explicit exceptions) and exist on disk', () {
-    final appShaders = _stringList(appFlutter, 'shaders', 'pubspec.yaml');
-    final adminShaders = _stringList(adminFlutter, 'shaders', 'apps/admin/pubspec.yaml');
+    final appShaders = _stringList(appFlutter, 'shaders', 'Uplink\'s pubspec.yaml');
+    final adminShaders = _stringList(adminFlutter, 'shaders', 'pubspec.yaml');
 
     for (final omitted in excludedAppShaders) {
       expect(appShaders, contains(omitted), reason: 'Stale excludedAppShaders entry: $omitted');
@@ -127,8 +127,8 @@ void main() {
   });
 
   test('assets match the root app (with explicit exceptions) and exist on disk', () {
-    final appAssets = _stringList(appFlutter, 'assets', 'pubspec.yaml');
-    final adminAssets = _stringList(adminFlutter, 'assets', 'apps/admin/pubspec.yaml');
+    final appAssets = _stringList(appFlutter, 'assets', 'Uplink\'s pubspec.yaml');
+    final adminAssets = _stringList(adminFlutter, 'assets', 'pubspec.yaml');
 
     for (final omitted in excludedAppAssets) {
       expect(appAssets, contains(omitted), reason: 'Stale excludedAppAssets entry: $omitted');
@@ -182,8 +182,8 @@ void main() {
   });
 
   test('fonts match the root app (with explicit exceptions) and every font file exists on disk', () {
-    final appFonts = _fontFamilies(appFlutter, 'pubspec.yaml');
-    final adminFonts = _fontFamilies(adminFlutter, 'apps/admin/pubspec.yaml');
+    final appFonts = _fontFamilies(appFlutter, 'Uplink\'s pubspec.yaml');
+    final adminFonts = _fontFamilies(adminFlutter, 'pubspec.yaml');
 
     for (final omitted in excludedAppFonts) {
       expect(appFonts.keys, contains(omitted), reason: 'Stale excludedAppFonts entry: $omitted');

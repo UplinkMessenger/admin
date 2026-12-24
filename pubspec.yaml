@@ -10,25 +10,26 @@ dependencies:
   flutter:
     sdk: flutter
   # The app itself: its account, circles and spaces, and the screens that change them (circle settings, roles, members
-  # and bans, the chat), the same code rather than a copy, as Uplink Relay does (apps/relay/README.md).
+  # and bans, the chat), the same code rather than a copy, as Uplink Relay does (UplinkMessenger/relay-app). uplink/ is Uplink's
+  # repository, a submodule at the commit this is built from.
   ghost_messaging:
-    path: ../uplink
+    path: uplink/apps/uplink
   glacier:
-    path: ../../packages/glacier
+    path: uplink/packages/glacier
   uplink_crypto:
-    path: ../../packages/uplink_crypto
+    path: uplink/packages/uplink_crypto
   uplink_routes:
-    path: ../../packages/uplink_routes
+    path: uplink/packages/uplink_routes
   window_manager: ^0.6.0
 
-# As the app's own pubspec: uplink_icons names Glacier by its repository, and the app's submodule is the one used.
+# As the app's own pubspec: uplink_icons names Glacier by its repository, and Uplink's own copy is the one used.
 dependency_overrides:
   uplink_icons:
-    path: ../../packages/uplink_icons
+    path: uplink/packages/uplink_icons
   glacier:
-    path: ../../packages/glacier
+    path: uplink/packages/glacier
   uplink_crypto:
-    path: ../../packages/uplink_crypto
+    path: uplink/packages/uplink_crypto
 
 dev_dependencies:
   flutter_test:
@@ -104,7 +105,7 @@ flutter:
     - assets/legacy/ghost/
     # The app's own mark, cut from its icon (tool/app_icon.py).
     - assets/art/
-    # The Orbit scene of signup and sign-in (lib/ui/orbit), each picture where it is drawn (apps/admin/test/pubspec_test.dart).
+    # The Orbit scene of signup and sign-in (lib/ui/orbit), each picture where it is drawn (test/pubspec_test.dart).
     - assets/art/orbit/cirrus.webp
     - assets/art/orbit/crystal-lake.webp
     - assets/art/orbit/east.webp

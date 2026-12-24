@@ -300,21 +300,21 @@ packages:
   ghost_messaging:
     dependency: "direct main"
     description:
-      path: "../uplink"
+      path: "uplink/apps/uplink"
       relative: true
     source: path
     version: "0.16.3+343"
   ghost_relay:
     dependency: transitive
     description:
-      path: "../../services/relay"
+      path: "uplink/services/relay"
       relative: true
     source: path
     version: "0.1.0"
   glacier:
     dependency: "direct main"
     description:
-      path: "../../packages/glacier"
+      path: "uplink/packages/glacier"
       relative: true
     source: path
     version: "0.1.0"
@@ -497,7 +497,7 @@ packages:
   media_kit_libs_android_video:
     dependency: transitive
     description:
-      path: "../../native/media/media_kit_libs_android_video"
+      path: "uplink/native/media/media_kit_libs_android_video"
       relative: true
     source: path
     version: "1.3.8+uplink.1"
@@ -512,14 +512,14 @@ packages:
   media_kit_libs_macos_video:
     dependency: transitive
     description:
-      path: "../../native/media/media_kit_libs_macos_video"
+      path: "uplink/native/media/media_kit_libs_macos_video"
       relative: true
     source: path
     version: "1.1.4+uplink.1"
   media_kit_libs_windows_video:
     dependency: transitive
     description:
-      path: "../../native/media/media_kit_libs_windows_video"
+      path: "uplink/native/media/media_kit_libs_windows_video"
       relative: true
     source: path
     version: "1.0.11+uplink.1"
@@ -899,14 +899,14 @@ packages:
   uplink_crypto:
     dependency: "direct main"
     description:
-      path: "../../packages/uplink_crypto"
+      path: "uplink/packages/uplink_crypto"
       relative: true
     source: path
     version: "0.13.59"
   uplink_icons:
     dependency: "direct overridden"
     description:
-      path: "../../packages/uplink_icons"
+      path: "uplink/packages/uplink_icons"
       relative: true
     source: path
     version: "0.1.0"
@@ -922,28 +922,28 @@ packages:
   uplink_plugin_kit:
     dependency: transitive
     description:
-      path: "../../packages/uplink_plugin_kit"
+      path: "uplink/packages/uplink_plugin_kit"
       relative: true
     source: path
     version: "0.14.9"
   uplink_plugin_sdk:
     dependency: transitive
     description:
-      path: "../../packages/uplink_plugin_sdk"
+      path: "uplink/packages/uplink_plugin_sdk"
       relative: true
     source: path
     version: "1.0.0"
   uplink_routes:
     dependency: "direct main"
     description:
-      path: "../../packages/uplink_routes"
+      path: "uplink/packages/uplink_routes"
       relative: true
     source: path
     version: "0.13.59"
   uplink_voice:
     dependency: transitive
     description:
-      path: "../../packages/uplink_voice"
+      path: "uplink/packages/uplink_voice"
       relative: true
     source: path
     version: "0.13.59"

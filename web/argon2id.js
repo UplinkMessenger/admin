@@ -1,1 +1,1 @@
-../../uplink/web/argon2id.js
+../uplink/apps/uplink/web/argon2id.js

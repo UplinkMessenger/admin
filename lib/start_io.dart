@@ -1,4 +1,4 @@
-// window_manager 0.6's API from before nativeapi, kept as its legacy library, as Uplink Relay does (apps/relay).
+// window_manager 0.6's API from before nativeapi, kept as its legacy library, as Uplink Relay does (UplinkMessenger/relay-app).
 // ignore_for_file: deprecated_member_use
 import 'dart:async';
 import 'dart:io';

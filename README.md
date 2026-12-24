@@ -6,13 +6,35 @@ and owner's key. In a browser at satellite.im/app/admin/, in place of the SDK's 
 sends there), and as a desktop app.
 
 ```
-cd apps/admin
+git clone https://github.com/UplinkMessenger/admin.git && cd admin
+git submodule update --init uplink      # Uplink, at the commit this is built from; not --recursive
+flutter pub get
 flutter run -d macos
-flutter test                    # --update-goldens writes test/shots/admin-*.png
-
-node tool/build/build-web.mjs --admin                          # from the checkout's top: build/web-admin
-node tool/release/deploy-site.mjs --admin build/web-admin        # the site, and this at satellite.im/app/admin/
+flutter test                            # --update-goldens writes test/shots/admin-*.png
+node tool/build-web.mjs                 # the one for a browser, into build/web
 ```
+
+## Uplink, and moving to a newer one
+
+`uplink/` is [Uplink's repository](https://github.com/UplinkMessenger/Uplink), a submodule at one commit. The app's code,
+packages, art and fonts are read from there, so nothing changes here until the pin moves:
+
+```
+git -C uplink fetch origin main && git -C uplink checkout origin/main
+flutter pub get && flutter analyze && flutter test
+git add uplink pubspec.lock && git commit
+```
+
+Every night `uplink-latest.yml` tries this app on Uplink's newest main, and says when a change there would break it.
+
+## Releasing
+
+- The browser's: `node tool/build-web.mjs`, then from a checkout of Uplink
+  `node tool/release/deploy-site.mjs --admin <here>/build/web`, which puts it at satellite.im/app/admin/.
+- Windows and Linux: run `apps.yml`. It signs the Windows one where the repository has the `AZURE_*` secrets.
+- The Mac's: `node tool/release-mac.mjs --build --notarize`, then `node tool/release.mjs --run <id of that run> --publish`
+  puts all of them on satellite.im/docs/uplink-admin/.
+- A new SDK widget on the site: `node tool/widget-script.mjs` names it in the HTML a space's page gives out.
 
 ## How it looks
 
@@ -62,12 +84,12 @@ second device answering them would answer twice.
 
 ## Where it sits
 
-Like Uplink Relay (apps/relay), a Flutter app of its own depending on the app (`ghost_messaging`) by path, so its
+Like [Uplink Relay](https://github.com/UplinkMessenger/relay-app), a Flutter app of its own depending on the app (`ghost_messaging`) by path, so its
 screens are Uplink's own code rather than copies. It doesn't run `desktopMain`, which needs Uplink's native code (the
 Keychain, its window channels); it boots as Uplink does on its own (lib/main.dart), with a restart and a way to open
 links of its own.
 
-The app's stylesheets, words, art and fonts are reached through `assets`, a link to the app's own folder. A Windows
+The app's stylesheets, words, art and fonts are reached through `assets`, a link into `uplink/`. A Windows
 checkout makes links only where Git's `core.symlinks` is on; a build there without it needs the folder copied in.
 
 In a browser it starts from lib/start_web.dart (lib/main.dart picks the half): its own store and tab lock
@@ -78,5 +100,3 @@ word, and Uplink's own password worker and loader (test/web_page_test.dart holds
 pubspec.yaml is the app's own (test/pubspec_test.dart), since its assets and fonts are the app's. One site, one
 browser store per page but one origin: signing out of Uplink in a browser clears what the site keeps there
 (`Clear-Site-Data`), Uplink Admin's sign-in with it.
-
-Not yet: a release script for the desktop app (tool/release*.mjs build Uplink and Uplink Relay, not this).

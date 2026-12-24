@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
   <!--
-    Uplink Admin in a browser: the page `node tool/build-web.mjs --admin` (flutter build web in apps/admin) copies
+    Uplink Admin in a browser: the page `node tool/build-web.mjs` (flutter build web) copies
     into the build beside the app itself and what loads it, served from /app/admin/ on satellite.im, inside Uplink's
     web app's folder and under its block's headers (tool/deploy-site.mjs --admin). Its policy is Uplink's page's, word
-    for word (apps/admin/test/web_page_test.dart); argon2id.js and flutter_bootstrap.js are Uplink's own, linked from
+    for word (test/web_page_test.dart); argon2id.js and flutter_bootstrap.js are Uplink's own, linked from
     web/; the icons are its own (tool/admin_icon.py).
 
     Where the app is served from. `flutter build web` writes its base-href option here; served from a folder, it is
@@ -19,7 +19,7 @@
     What this page may do, said to the browser (the server says the same in a header, with frame-ancestors 'none',
     which a page can't say of itself; the worker, argon2id.js, is held to the header alone): run its own scripts and
     nobody else's (and compile Flutter's engine, which is WebAssembly); speak to its own address and to the hub, which
-    is that same address where a relay serves the app, and satellite.im's for the site's build (tool/build-web.mjs --app names
+    is that same address where a relay serves the app, and satellite.im's for the site's build (tool/build-web.mjs names
     it here); take pictures, fonts and sounds only from there or from bytes it made itself; be the address of no form
     and frame nothing. Nothing is fetched from anyone else. Styles written into the page are allowed because Flutter's
     engine writes its own that way.
