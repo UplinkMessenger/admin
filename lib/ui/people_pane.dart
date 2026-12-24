@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:ghost_messaging/circles/circles.dart';
 import 'package:ghost_messaging/kit/settings_type.dart' show pageText;
 import 'package:ghost_messaging/ui/circles/circle_face.dart' show CircleFace;
-import 'package:ghost_messaging/ui/common.dart' show Choice, showChoices, toast;
+import 'package:ghost_messaging/ui/common/common.dart' show Choice, showChoices, toast;
 import 'package:glacier/glacier.dart';
 import 'package:ghost_messaging/art/app_icon.dart';
 

@@ -5,7 +5,7 @@ import 'package:ghost_messaging/app_state.dart';
 import 'package:ghost_messaging/l10n/words.dart';
 import 'package:ghost_messaging/main.dart' show InkOverrides, ghostTypography;
 import 'package:ghost_messaging/me/me.dart';
-import 'package:ghost_messaging/ui/text_scale.dart' show AppTextScale;
+import 'package:ghost_messaging/ui/common/text_scale.dart' show AppTextScale;
 import 'package:glacier/glacier.dart';
 
 import 'admin_home.dart';

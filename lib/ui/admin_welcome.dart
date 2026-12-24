@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart';
 import 'package:ghost_messaging/kit/settings_type.dart' show pageText;
 import 'package:ghost_messaging/sms.dart' show Sms;
-import 'package:ghost_messaging/ui/account_screens.dart' show SignInScreen;
-import 'package:ghost_messaging/ui/common.dart' show push;
-import 'package:ghost_messaging/ui/computers.dart' show PairButton;
+import 'package:ghost_messaging/ui/account/account_screens.dart' show SignInScreen;
+import 'package:ghost_messaging/ui/common/common.dart' show push;
+import 'package:ghost_messaging/ui/account/computers.dart' show PairButton;
 import 'package:glacier/glacier.dart';
 import 'package:ghost_messaging/art/app_icon.dart';
 

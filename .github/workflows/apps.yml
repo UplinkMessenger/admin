@@ -34,6 +34,9 @@ jobs:
           submodules: true
           persist-credentials: false
 
+      # The parts Uplink pins from their own repositories (its docs/REPOS.md).
+      - run: git -C uplink submodule update --init --depth 1 -- native packages services
+
       - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           flutter-version: 3.47.6
@@ -139,6 +142,9 @@ jobs:
         with:
           submodules: true
           persist-credentials: false
+
+      # The parts Uplink pins from their own repositories (its docs/REPOS.md).
+      - run: git -C uplink submodule update --init --depth 1 -- native packages services
 
       - name: Build tools and libraries
         run: |

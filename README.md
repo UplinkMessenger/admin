@@ -8,6 +8,7 @@ sends there), and as a desktop app.
 ```
 git clone https://github.com/UplinkMessenger/admin.git && cd admin
 git submodule update --init uplink      # Uplink, at the commit this is built from; not --recursive
+make -C uplink parts                    # the packages it pins from their own repositories
 flutter pub get
 flutter run -d macos
 flutter test                            # --update-goldens writes test/shots/admin-*.png
@@ -20,7 +21,7 @@ node tool/build-web.mjs                 # the one for a browser, into build/web
 packages, art and fonts are read from there, so nothing changes here until the pin moves:
 
 ```
-git -C uplink fetch origin main && git -C uplink checkout origin/main
+git -C uplink fetch origin main && git -C uplink checkout origin/main && make -C uplink parts
 flutter pub get && flutter analyze && flutter test
 git add uplink pubspec.lock && git commit
 ```

@@ -10,7 +10,7 @@ import 'package:ghost_messaging/kit/settings_css.dart';
 import 'package:ghost_messaging/main.dart' show InkOverrides, ghostTypography;
 import 'package:uplink_crypto/crypto.dart';
 import 'package:ghost_messaging/net/hub_carrier.dart';
-import 'package:ghost_messaging/ui/account_screens.dart' show SignInScreen;
+import 'package:ghost_messaging/ui/account/account_screens.dart' show SignInScreen;
 import 'package:ghost_messaging/voice/voice.dart';
 import 'package:glacier/glacier.dart';
 import 'package:uplink_admin/admin_model.dart';

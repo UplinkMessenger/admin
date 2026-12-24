@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:flutter/widgets.dart';
 import 'package:ghost_messaging/kit/settings_type.dart' show pageText;
-import 'package:ghost_messaging/ui/common.dart' show PaneRoot, toast;
+import 'package:ghost_messaging/ui/common/common.dart' show PaneRoot, toast;
 import 'package:ghost_messaging/voice/hangout.dart';
 import 'package:ghost_messaging/voice/roles.dart';
 import 'package:glacier/glacier.dart';
