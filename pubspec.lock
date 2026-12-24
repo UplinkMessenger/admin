@@ -217,9 +217,11 @@ packages:
   flutter_math_fork:
     dependency: transitive
     description:
-      path: "../../packages/uplink_notes/third_party/flutter_math_fork"
-      relative: true
-    source: path
+      path: "third_party/flutter_math_fork"
+      ref: "39c75ba8f8eebf7e262e09dccff90cc794721854"
+      resolved-ref: "39c75ba8f8eebf7e262e09dccff90cc794721854"
+      url: "https://github.com/UplinkMessenger/notes.git"
+    source: git
     version: "0.7.4"
   flutter_svg:
     dependency: transitive
@@ -902,7 +904,7 @@ packages:
     source: path
     version: "0.13.59"
   uplink_icons:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
       path: "../../packages/uplink_icons"
       relative: true
@@ -911,10 +913,12 @@ packages:
   uplink_notes:
     dependency: transitive
     description:
-      path: "../../packages/uplink_notes"
-      relative: true
-    source: path
-    version: "0.1.0"
+      path: "."
+      ref: "39c75ba8f8eebf7e262e09dccff90cc794721854"
+      resolved-ref: "39c75ba8f8eebf7e262e09dccff90cc794721854"
+      url: "https://github.com/UplinkMessenger/notes.git"
+    source: git
+    version: "0.1.1"
   uplink_plugin_kit:
     dependency: transitive
     description:
