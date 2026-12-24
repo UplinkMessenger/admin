@@ -64,7 +64,7 @@ try {
 // GHOST_BUILD is Uplink's own build number: the code that reads it (update notices, reports) is Uplink's.
 const versionOf = (pubspec) => /^version:\s*(\S+?)\+(\d+)/m.exec(readFileSync(pubspec, 'utf8'));
 const version = versionOf(join(ROOT, 'pubspec.yaml'));
-const uplink = versionOf([join(UPLINK, 'pubspec.yaml'), join(UPLINK, 'apps/uplink/pubspec.yaml')].find((p) => existsSync(p)));
+const uplink = versionOf(join(UPLINK, 'pubspec.yaml'));
 const built = spawnSync(
   'flutter',
   ['build', 'web', '-t', 'lib/main.dart', profile ? '--profile' : '--release', '--no-web-resources-cdn', '--csp', '--no-wasm-dry-run', `--base-href=${base}`, ...(hub ? [`--dart-define=GHOST_WEB_HUB=${hub}`] : []), '--dart-define=GHOST_WEB_CALLS=true', '--dart-define=GHOST_WEB_FILES=true', ...(uplink ? ['--dart-define=GHOST_BUILD=' + uplink[2]] : []), ...posthogDefine(), '-o', out],

@@ -95,7 +95,7 @@ jobs:
           $sign = @()
           if ($env:SIGNING -eq 'true') {
             # Uplink's own signing script.
-            $script = (Resolve-Path 'uplink\apps\uplink\windows\sign.ps1').Path
+            $script = (Resolve-Path 'uplink\windows\sign.ps1').Path
             $sign = @('/DSign', ("/Sghost=pwsh -NoProfile -ExecutionPolicy Bypass -File $script " + '$f'))
           }
           iscc /DAppVersion=$env:VERSION /DSource=build\windows\x64\runner\Release @sign windows\installer.iss

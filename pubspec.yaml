@@ -13,7 +13,7 @@ dependencies:
   # and bans, the chat), the same code rather than a copy, as Uplink Relay does (UplinkMessenger/relay-app). uplink/ is Uplink's
   # repository, a submodule at the commit this is built from.
   ghost_messaging:
-    path: uplink/apps/uplink
+    path: uplink
   glacier:
     path: uplink/packages/glacier
   uplink_crypto:
