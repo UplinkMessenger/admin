@@ -300,7 +300,7 @@ packages:
   ghost_messaging:
     dependency: "direct main"
     description:
-      path: "uplink/apps/uplink"
+      path: "uplink"
       relative: true
     source: path
     version: "0.16.3+343"

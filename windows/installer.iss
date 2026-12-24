@@ -1,7 +1,7 @@
-; Uplink Admin for Windows: the installer, as Uplink's (uplink/apps/uplink/windows/installer.iss). Built by
+; Uplink Admin for Windows: the installer, as Uplink's (uplink/windows/installer.iss). Built by
 ; .github/workflows/apps.yml after `flutter build windows`, with the version passed in:
 ;   iscc /DAppVersion=0.1.0 /DSource=build\windows\x64\runner\Release windows\installer.iss
-; and, where it signs, /DSign "/Sghost=pwsh -NoProfile -File uplink\apps\uplink\windows\sign.ps1 $f" as well. It installs for the
+; and, where it signs, /DSign "/Sghost=pwsh -NoProfile -File uplink\windows\sign.ps1 $f" as well. It installs for the
 ; person alone (no administrator), into their own Programs folder, with a Start menu entry and an uninstaller; a newer
 ; one run over it updates it in place. The AppId stays the same for every version.
 
