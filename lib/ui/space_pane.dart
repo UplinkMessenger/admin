@@ -3,11 +3,11 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:ghost_messaging/kit/settings_type.dart' show pageText;
 import 'package:ghost_messaging/ui/circles/circle_face.dart' show spaceKindIcon, spaceKindTitle;
-import 'package:ghost_messaging/ui/hangout_screen.dart' show HangoutChat, RolesScreen;
+import 'package:ghost_messaging/ui/calls/hangout_screen.dart' show HangoutChat, RolesScreen;
 import 'package:ghost_messaging/voice/channels.dart' show Voice;
 import 'package:ghost_messaging/voice/hangout.dart';
 import 'package:ghost_messaging/voice/voice.dart' show VoiceChannel;
-import 'package:ghost_messaging/ui/automod_screens.dart' show SpaceAutomodScreen;
+import 'package:ghost_messaging/ui/spaces/automod_screens.dart' show SpaceAutomodScreen;
 import 'package:glacier/glacier.dart';
 import 'package:ghost_messaging/art/app_icon.dart';
 
@@ -169,7 +169,7 @@ class _RoomAdminState extends State<RoomAdmin> {
                     for (final w in widget.posting) ...[w, SizedBox(height: t.space(3))],
                   ],
                 ),
-                // What the automod holds for review here, and its rules (Uplink's own, lib/ui/automod_screens.dart).
+                // What the automod holds for review here, and its rules (Uplink's own, lib/ui/spaces/automod_screens.dart).
                 PaneNavigator(key: const ValueKey('admin-room-automod'), child: SpaceAutomodScreen(room: room)),
                 PaneNavigator(
                   key: const ValueKey('admin-room-chat'),

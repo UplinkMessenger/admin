@@ -42,12 +42,12 @@ dev_dependencies:
 # assets/ and shaders/, links to the app's own folders.
 flutter:
   uses-material-design: true
-  # GPU shaders (FragmentProgram): the Ion Thruster name effect (lib/ui/ion_name.dart).
+  # GPU shaders (FragmentProgram): the Ion Thruster name effect (lib/ui/look/ion_name.dart).
   shaders:
     - shaders/ion_name.frag
     # The nameplates' moving panels (lib/ui/name_tags/name_tag_inline.dart), every effect in one.
     - shaders/plates/plate.frag
-    # The gift name effects (lib/ui/shader_name.dart), one each.
+    # The gift name effects (lib/ui/look/shader_name.dart), one each.
     - shaders/names/prism.frag
     - shaders/names/embers.frag
     - shaders/names/nebula.frag
@@ -71,7 +71,7 @@ flutter:
     - shaders/names/velvet.frag
     - shaders/names/scanner.frag
     - shaders/names/demo-plasma.frag
-    # The shader decorations and profile effects (lib/ui/shader_cosmetics.dart).
+    # The shader decorations and profile effects (lib/ui/look/shader_cosmetics.dart).
     - shaders/decorations/aurora-ring.frag
     - shaders/decorations/fire-crown.frag
     - shaders/decorations/galaxy-swirl.frag
@@ -128,12 +128,12 @@ flutter:
     - assets/sounds/
     - assets/sounds/center/
     - assets/sounds/orbit/
-    # Each person's callsign (lib/ui/call_sign.dart), which the shared profile card can play.
+    # Each person's callsign (lib/ui/calls/call_sign.dart), which the shared profile card can play.
     - assets/callsign/
     # The Soundboard plugin's own sounds (tool/soundboard_sounds.py; lib/voice/soundboard.dart).
     - assets/soundboard/
     # Profile cosmetics (GMFB-34; lib/me/cosmetics.dart): Lovart's art, from ~/Desktop/ghost-profile-cosmetics-prompts.md,
-    # one file per piece by its id. A piece without its file is drawn as a stand-in (lib/ui/cosmetics_ui.dart).
+    # one file per piece by its id. A piece without its file is drawn as a stand-in (lib/ui/look/cosmetics_ui.dart).
     - assets/cosmetics/decorations/
     - assets/cosmetics/borders/
     - assets/cosmetics/banners/
@@ -141,7 +141,7 @@ flutter:
     - assets/cosmetics/effects/
     - assets/cosmetics/frames/
     - assets/cosmetics/nameplates/
-    # The packs' pictures, shown as one is given (lib/ui/pack_gift.dart).
+    # The packs' pictures, shown as one is given (lib/ui/look/pack_gift.dart).
     - assets/cosmetics/packs/
     # Every emoji with its names, keywords and skin tones, for the app's own picker (lib/emoji/emoji_data.dart; emojibase,
     # MIT, assets/emoji/LICENSE-emojibase).

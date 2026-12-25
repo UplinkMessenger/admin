@@ -36,6 +36,7 @@ jobs:
         run: |
           git -C uplink fetch --depth 1 origin main
           git -C uplink checkout --quiet FETCH_HEAD
+          git -C uplink submodule update --init --depth 1 -- native packages services
           git -C uplink log -1 --format='%h %s' >> "$GITHUB_STEP_SUMMARY"
       - run: flutter pub get
       - run: flutter analyze --no-pub --no-fatal-infos

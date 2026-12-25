@@ -5,7 +5,7 @@ import 'package:ghost_messaging/circles/circles.dart';
 import 'package:ghost_messaging/kit/settings_type.dart' show pageText;
 import 'package:ghost_messaging/ui/circles/circle_face.dart' show CircleFace, spaceKindIcon;
 import 'package:ghost_messaging/ui/circles/circle_settings.dart' show CircleSettingsPage;
-import 'package:ghost_messaging/ui/hangout_screen.dart' show HangoutChat;
+import 'package:ghost_messaging/ui/calls/hangout_screen.dart' show HangoutChat;
 import 'package:ghost_messaging/voice/channels.dart' show Voice;
 import 'package:ghost_messaging/voice/hangout.dart';
 import 'package:ghost_messaging/voice/voice.dart' show VoiceChannel;
