@@ -24,7 +24,7 @@ import { fileURLToPath } from 'node:url';
 import { earlyFiles, loaderAsking, pageAsking } from '../uplink/tool/lib/web_early.mjs';
 import { packWeb } from '../uplink/tool/lib/web_pack.mjs';
 import { APP_HUB, connectFor, goodHub, pageWithHub, policyOf } from '../uplink/tool/lib/web_site.mjs';
-import { posthogDefine } from '../uplink/tool/telegram-defines.mjs';
+import { posthogDefine } from '../uplink/tool/build/telegram-defines.mjs';
 import { checkArgon2 } from '../uplink/tool/web/check-argon2.mjs';
 import { engineFonts, fontsDir, present } from '../uplink/tool/web/fallback-fonts.mjs';
 

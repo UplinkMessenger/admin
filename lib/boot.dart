@@ -13,7 +13,7 @@ import 'package:ghost_messaging/voice/channels.dart' show Voice;
 /// What Uplink Admin starts once the account's store is read: the relay, the account's spaces and its circles, the
 /// profile and the account, and nothing else. Not friends or direct messages, the Claude chat, notes, scheduled
 /// messages or files: those are Uplink's, and a second device answering them would answer twice. In Uplink the
-/// same steps are lib/people.dart startPeople's, in the same order.
+/// same steps are lib/friends/people.dart startPeople's, in the same order.
 void startAdmin(AppState app) {
   // A friend's device said in their conversation is how the routes know an account's devices: the store, empty.
   FriendDevices.instance ??= FriendDevices(AppMeStore(app));

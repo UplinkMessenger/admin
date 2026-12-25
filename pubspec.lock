@@ -300,10 +300,10 @@ packages:
   ghost_messaging:
     dependency: "direct main"
     description:
-      path: "uplink"
+      path: uplink
       relative: true
     source: path
-    version: "0.16.3+343"
+    version: "0.16.4+344"
   ghost_relay:
     dependency: transitive
     description:

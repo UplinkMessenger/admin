@@ -10,10 +10,7 @@ import 'package:yaml/yaml.dart';
 /// disk through this repository's asset/shader links.
 
 /// Root app assets intentionally omitted from Uplink Admin.
-const excludedAppAssets = <String>{
-  // Uplink's developer-mode E2E & Unit Tests pane; Admin never renders it.
-  'assets/dev/test_status.json',
-};
+const excludedAppAssets = <String>{};
 
 /// Admin-only assets not declared in the root app.
 const extraAdminAssets = <String>{};

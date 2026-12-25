@@ -93,9 +93,9 @@ flutter:
     # Ghost.md's stylesheets, read by the token engine over Glacier's own (lib/main.dart).
     - assets/css/ink.css
     - assets/css/app.css
-    # Overlays that play in place of a drawn effect, where one has been added (docs/effects.md).
+    # Overlays that play in place of a drawn effect, where one has been added (docs/app/effects.md).
     - assets/effects/
-    # Packs offered in the sticker picker (lib/stickers.dart).
+    # Packs offered in the sticker picker (lib/chat/stickers.dart).
     - assets/stickers/uplink/
     - assets/stickers/love/
     - assets/stickers/party/
@@ -124,7 +124,7 @@ flutter:
       platforms: [macos]
     # The app's words in each language but English, which is in the code (lib/l10n/words.dart, tool/l10n.dart).
     - assets/l10n/
-    # The interface sounds, made by tool/ui_sounds.py (lib/sounds.dart).
+    # The interface sounds, made by tool/ui_sounds.py (lib/app/sounds.dart).
     - assets/sounds/
     - assets/sounds/center/
     - assets/sounds/orbit/
@@ -181,7 +181,7 @@ flutter:
 
 # llamadart bundles only llama.cpp, not its default second runtime, LiteRT-LM, which the app never loads; and nothing
 # into the iPhone's build, where App Store Connect refuses the framework Flutter wraps the hook's library in (it says
-# iOS 13 while the library needs 16.4). The iPhone keeps Apple Intelligence (lib/local_ai.dart) until its companion
+# iOS 13 while the library needs 16.4). The iPhone keeps Apple Intelligence (lib/ai/local_ai.dart) until its companion
 # package can be added, which would also raise the Mac's floor to macOS 14.
 hooks:
   user_defines:
