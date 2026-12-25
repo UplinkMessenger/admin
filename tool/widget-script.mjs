@@ -6,13 +6,14 @@
  *   node tool/widget-script.mjs            from https://satellite.im/sdk/integrity.json, the one published now
  *   node tool/widget-script.mjs --check    says whether the file here names that one, and writes nothing
  *
- * Run it after the site has shipped a new widget (Uplink's tool/sdk-chat.mjs, then a deploy).
+ * Run it after the site has shipped a new widget (the website's tool/sdk-chat.mjs, then a deploy).
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { scriptTag } from '../uplink/tool/lib/widget_script.mjs';
 
+// As the website's tool/lib/widget_script.mjs writes it.
+const scriptTag = ({ file, integrity }) => `<script src="https://satellite.im/sdk/${file}" integrity="${integrity}" crossorigin="anonymous" defer></script>`;
 const at = join(dirname(fileURLToPath(import.meta.url)), '../lib/ui/widget_script.g.dart');
 const fail = (why) => {
   console.error(`x ${why}`);
